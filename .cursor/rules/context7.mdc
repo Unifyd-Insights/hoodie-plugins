@@ -1,0 +1,11 @@
+---
+description: When to use Context7 MCP for library documentation
+alwaysApply: true
+---
+
+Full standards: `.ai/rules/shared/context7.md`
+
+Key rules:
+- Use Context7 for external library docs, code examples, and setup/configuration steps
+- Always resolve library IDs before fetching documentation
+- Use specific topics when requesting docs; prefer official sources

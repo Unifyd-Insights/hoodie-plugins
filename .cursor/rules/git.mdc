@@ -1,0 +1,17 @@
+---
+description: Git workflow - commits, branches, PRs
+alwaysApply: true
+---
+
+Full standards: `.ai/rules/project/git.md`
+
+Key rules:
+- Only commit when explicitly asked; never assume code should be committed
+- Always rebase onto `main` to update a feature branch — never merge `main` in; push with `--force-with-lease`
+- Never use `--no-verify` or `-n`
+- Commit and PR workflows come from the `hoodie-dev` plugin (`/hoodie-dev:commit`, `/hoodie-dev:pr`, ...); it reads checks, default branch and deploy target from `.ai/rules/project/git.md`
+- Follow Conventional Commits: `<type>: <description>` with optional body; the type picks the release version (`feat` minor, `fix` patch, others none)
+- Never hand-edit a `version` field; the release job writes them
+- Branch names should match: `^(?=.{8,40}$)(?:HOOD|ASK|AI)-\d+-[a-z0-9-]+$`
+- Use `gh pr create` with the `.github/pull_request_template.md` template
+- PR Validation sections: numbered, specific steps a reviewer can follow; there is no preview or QA user
