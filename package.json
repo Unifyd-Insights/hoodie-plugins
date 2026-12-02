@@ -8,12 +8,45 @@
     "node": "24.x"
   },
   "devDependencies": {
-    "semantic-release": "^24.0.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@semantic-release/changelog": "^6.0.0",
+    "@semantic-release/commit-analyzer": "^13.0.0",
     "@semantic-release/exec": "^6.0.0",
     "@semantic-release/git": "^10.0.0",
     "@semantic-release/github": "^11.0.0",
-    "@semantic-release/commit-analyzer": "^13.0.0",
-    "@semantic-release/release-notes-generator": "^14.0.0"
+    "@semantic-release/release-notes-generator": "^14.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "semantic-release": "^24.0.0",
+    "validate-branch-name": "^1.3.2"
+  },
+  "scripts": {
+    "prepare": "[ -n \"$CI\" ] || husky",
+    "lint": "prettier --check .",
+    "validate-branch-name": "validate-branch-name"
+  },
+  "lint-staged": {
+    "*.{js,json,md,yml}": "prettier --write"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ],
+    "rules": {
+      "body-max-line-length": [
+        0,
+        "always"
+      ],
+      "footer-max-line-length": [
+        0,
+        "always"
+      ]
+    }
+  },
+  "validate-branch-name": {
+    "pattern": "^(main|staging|cursor/.*|(?=.{8,40}$)(HOOD|ASK|AI)-[0-9]{1,}-[a-z0-9-]+$)",
+    "errorMsg": "Invalid branch name. Branch must be named 'main', 'staging' or '(HOOD|ASK|AI)-<Jira ticket number>-<slugified-description>' with a max length of 40 characters and no special characters."
   }
 }
