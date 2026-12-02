@@ -1,0 +1,25 @@
+name: Check PR title
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - edited
+      # `synchronize` looks redundant here -- a push cannot change the PR title --
+      # but `lint-pr-title` is a required status check, and those are evaluated
+      # against the head commit. Without this, commits pushed after the PR was
+      # opened carry no status and the check sits on "Expected" forever.
+      - synchronize
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lint-pr-title:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 5
+    steps:
+      - uses: aslafy-z/conventional-pr-title-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN_PROJECT }}

@@ -1,0 +1,29 @@
+name: Add PR to Project
+
+on:
+  pull_request_target:
+    types:
+      - opened
+      - reopened
+      - ready_for_review
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  add-to-project:
+    name: Add PR to project
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/add-to-project@v1.0.2
+        with:
+          project-url: https://github.com/orgs/Unifyd-Insights/projects/1
+          github-token: ${{ secrets.GH_TOKEN_PROJECT }}
+
+      # This will use the config in .github/auto_assign.yml:
+      - uses: kentaro-m/auto-assign-action@v2.0.0
