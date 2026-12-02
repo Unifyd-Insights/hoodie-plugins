@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+# Written by semantic-release
+CHANGELOG.md
+# Plugin content is authored prompt text and manifests that scripts/bump-version.js rewrites on each release,
+# so formatting them would be undone by the next release.
+plugins/
+.claude-plugin/
+.cursor-plugin/
