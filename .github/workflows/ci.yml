@@ -6,11 +6,20 @@ on:
     branches:
       - main
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: useblacksmith/checkout@v1
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .tool-versions
 
       - name: Validate marketplace.json
         run: jq empty .claude-plugin/marketplace.json
@@ -20,3 +29,7 @@ jobs:
 
       - name: Validate hoodie .mcp.json
         run: jq empty plugins/hoodie/.mcp.json
+
+      # Pinned so a new CLI release cannot turn this check red on its own. It needs no login.
+      - name: Validate marketplace and plugins with the Claude Code CLI
+        run: npx --yes @anthropic-ai/claude-code@2.1.334 plugin validate .
