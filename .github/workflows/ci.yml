@@ -6,8 +6,11 @@ on:
     branches:
       - main
 
+# A PR's runs share a group, so a new push cancels the old run. Each push to main gets a group of its
+# own: GitHub replaces a queued run in a shared group even with cancel-in-progress off, which would
+# leave a main commit without CI.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
