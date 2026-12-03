@@ -17,9 +17,14 @@ concurrency:
 
 jobs:
   lint-pr-title:
+    # The built-in token, not an org secret: runs started by Dependabot get no Actions secrets, so a
+    # secret token is empty there and every Dependabot PR fails this required check.
+    permissions:
+      statuses: write
+      pull-requests: read
     runs-on: blacksmith-2vcpu-ubuntu-2404
     timeout-minutes: 5
     steps:
       - uses: aslafy-z/conventional-pr-title-action@v3
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN_PROJECT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
