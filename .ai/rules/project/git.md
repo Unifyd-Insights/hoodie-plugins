@@ -48,7 +48,7 @@ No alerts apply to PRs in this repo.
 
 ### Type (required)
 
-Must be one of:
+Use one of these:
 
 - `feat`: New or changed plugin capability, such as a new skill, command or MCP server entry. Releases a minor version.
 - `fix`: Bug fix in a plugin, skill or manifest. Releases a patch version.
@@ -57,6 +57,8 @@ Must be one of:
 - `test`: Updates to tests or validation. No release.
 - `style`: Style-only changes. No release.
 - `refactor`: A refactor that doesn't fix, alter or add behavior/functionality. No release.
+
+The commit checks also accept the other Conventional Commits types (`build`, `ci`, `perf` and `revert`) and an optional scope, such as `chore(release)`. Use one when it describes the change better than the types above. `perf` and `revert` release a patch version, like `fix`; `build` and `ci` release nothing.
 
 ### Release impact
 
@@ -95,7 +97,7 @@ fix: correct the MCP server URL in plugin .mcp.json
 
 ## Branch Naming
 
-Branch names should match: `^(?=.{8,40}$)(?:HOOD|ASK|AI)-\d+-[a-z0-9-]+$`. No hook enforces it in this repo, but it is the convention across the Hoodie repos.
+Branch names should match: `^(?=.{8,40}$)(?:HOOD|ASK|AI)-\d+-[a-z0-9-]+$`. The pre-commit hook checks it. It also accepts `main` and the branches agents and bots create (`cursor/…`, `claude/…`, `dependabot/…`), which aren't for ticket work.
 
 **When implementing work from a Jira ticket (HOOD-XXX, ASK-XXX or AI-XXX):** Always create the branch using the ticket format, e.g. `HOOD-4231-add-filter-options`.
 
