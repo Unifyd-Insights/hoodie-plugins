@@ -4,6 +4,9 @@
   "private": true,
   "description": "Claude Code plugin marketplace for Unifyd-Insights / Hoodie Analytics.",
   "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
   "devDependencies": {
     "semantic-release": "^24.0.0",
     "@semantic-release/changelog": "^6.0.0",
