@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "Atlassian-MCP-Server": {
+      "url": "https://mcp.atlassian.com/v1/mcp"
+    },
+    "hoodie-analytics": {
+      "url": "https://mcp.hoodieanalytics.com/mcp"
+    }
+  }
+}
