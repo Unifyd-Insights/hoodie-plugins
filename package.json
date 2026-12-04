@@ -46,7 +46,7 @@
     }
   },
   "validate-branch-name": {
-    "pattern": "^(main|cursor/.+|claude/.+|dependabot/.+|(?=.{8,40}$)(HOOD|ASK|AI)-[0-9]+-[a-z0-9-]+)$",
-    "errorMsg": "Invalid branch name. Name it '(HOOD|ASK|AI)-<Jira ticket number>-<slugified-description>', 40 characters at most, with only lowercase letters, numbers and dashes after the ticket number. The hook also accepts 'main', 'cursor/…', 'claude/…', 'dependabot/…'."
+    "pattern": "^(?=.{1,40}$)(main|cursor/.+|claude/.+|dependabot/.+|(?=.{8,}$)(HOOD|ASK|AI)-[0-9]+-[a-z0-9-]+)$",
+    "errorMsg": "Invalid branch name. Name it '(HOOD|ASK|AI)-<Jira ticket number>-<slugified-description>', with only lowercase letters, numbers and dashes after the ticket number. The hook also accepts 'main', 'cursor/…', 'claude/…' and 'dependabot/…'. Every name is 40 characters at most."
   }
 }
