@@ -58,7 +58,7 @@ Use one of these:
 - `style`: Style-only changes. No release.
 - `refactor`: A refactor that doesn't fix, alter or add behavior/functionality. No release.
 
-The commit checks also accept the other Conventional Commits types (`build`, `ci`, `perf` and `revert`) and an optional scope, such as `chore(release)`. Use one when it describes the change better than the types above. `perf` and `revert` release a patch version, like `fix`; `build` and `ci` release nothing.
+The commit checks also accept the other Conventional Commits types (`build`, `ci`, `perf` and `revert`) and an optional scope, such as `feat(hoodie)`. Use one when it describes the change better than the types above. Never use the `release` scope: it is reserved for the release job's own `chore(release):` commits. `perf` and `revert` release a patch version, like `fix`; `build` and `ci` release nothing.
 
 ### Release impact
 
