@@ -65,7 +65,7 @@ The commit checks also accept the other Conventional Commits types (`build`, `ci
 The merge to `main` decides the release, so choose the type for what plugin users will see:
 
 - A change under `plugins/` that users should receive (a skill rewrite, a new tool entry) needs `feat` or `fix`. Committed as `chore` or `docs`, it ships nothing until the next `feat` or `fix`.
-- A breaking change is marked with `!` after the type (`feat!:`) or a `BREAKING CHANGE:` footer, and releases a major version.
+- A breaking change needs a `BREAKING CHANGE:` footer, which releases a major version. Don't rely on `!` after the type (`feat!:`): semantic-release runs with its default angular preset, which doesn't read the `!`, so such a commit releases nothing.
 - Never edit a `version` field by hand, in `package.json`, `.claude-plugin/marketplace.json` or any `plugin.json`. The release job writes them (`scripts/bump-version.js`) and commits `chore(release): x.y.z [skip ci]`.
 
 ### Description (required)

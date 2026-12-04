@@ -26,7 +26,7 @@ There is nothing to build or run. Use Node 24 (as the release workflow does) and
 
 - **Never** use `--no-verify` or `-n` when committing
 - **Never** commit unless explicitly asked to do so
-- **Conventional Commits drive releases.** On merge to `main`, semantic-release reads the commit types: `feat` releases a minor version, `fix` a patch, `feat!` or a `BREAKING CHANGE:` footer a major, and `chore`, `docs`, `test`, `style` and `refactor` release nothing. A change under `plugins/` that users should receive needs `feat` or `fix`.
+- **Conventional Commits drive releases.** On merge to `main`, semantic-release reads the commit types: `feat` releases a minor version, `fix` a patch, a `BREAKING CHANGE:` footer a major (`!` after the type alone releases nothing: the angular preset the release uses doesn't read it), and `chore`, `docs`, `test`, `style` and `refactor` release nothing. A change under `plugins/` that users should receive needs `feat` or `fix`.
 - **Never edit a `version` field by hand** in `package.json`, `marketplace.json` or any `plugin.json`. The release job sets them and commits `chore(release): x.y.z [skip ci]`.
 - **Never edit `CHANGELOG.md`.** semantic-release generates it.
 - `shelf-check` and `weekly-brand-reorder` come from the Hoodie MCP gateway's skills (the gateway serves them as `skill://hoodie/shelf-check` and `skill://hoodie/weekly-brand-reorder`). Change them at the gateway first and bring the change here, so the two don't drift. Do not improve them only here. `acv-decomposition-dashboard` belongs to this repo.
@@ -252,7 +252,7 @@ The commit checks also accept the other Conventional Commits types (`build`, `ci
 The merge to `main` decides the release, so choose the type for what plugin users will see:
 
 - A change under `plugins/` that users should receive (a skill rewrite, a new tool entry) needs `feat` or `fix`. Committed as `chore` or `docs`, it ships nothing until the next `feat` or `fix`.
-- A breaking change is marked with `!` after the type (`feat!:`) or a `BREAKING CHANGE:` footer, and releases a major version.
+- A breaking change needs a `BREAKING CHANGE:` footer, which releases a major version. Don't rely on `!` after the type (`feat!:`): semantic-release runs with its default angular preset, which doesn't read the `!`, so such a commit releases nothing.
 - Never edit a `version` field by hand, in `package.json`, `.claude-plugin/marketplace.json` or any `plugin.json`. The release job writes them (`scripts/bump-version.js`) and commits `chore(release): x.y.z [skip ci]`.
 
 #### Description (required)
