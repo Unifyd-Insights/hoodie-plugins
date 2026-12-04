@@ -118,13 +118,13 @@ Use `gh pr create` to create pull requests. When generating PR descriptions, use
 
 ### PR description sections
 
-| Section | What goes in it |
-|---|---|
-| **Context** | The ticket key; what the PR introduces or fixes; known deviations from the ticket and why; what's deliberately out of scope |
-| **Reviewer guide** | How to review it, commit by commit (see below). The PR author may write or edit this. |
-| **Diagrams** | Optional. A Mermaid diagram (flowchart, sequence, state, class, entity relationship…) only where it explains the change faster than words. Don't assume one is needed. |
-| **Validation** | Numbered steps a reviewer can follow (see below) |
-| **Acceptance criteria** | Numbered. Taken from the Jira ticket when it defines them, otherwise derived from the change. |
+| Section                 | What goes in it                                                                                                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Context**             | The ticket key; what the PR introduces or fixes; known deviations from the ticket and why; what's deliberately out of scope                                            |
+| **Reviewer guide**      | How to review it, commit by commit (see below). The PR author may write or edit this.                                                                                  |
+| **Diagrams**            | Optional. A Mermaid diagram (flowchart, sequence, state, class, entity relationship…) only where it explains the change faster than words. Don't assume one is needed. |
+| **Validation**          | Numbered steps a reviewer can follow (see below)                                                                                                                       |
+| **Acceptance criteria** | Numbered. Taken from the Jira ticket when it defines them, otherwise derived from the change.                                                                          |
 
 ### PR Reviewer guide section
 

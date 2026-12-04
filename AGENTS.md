@@ -4,23 +4,23 @@
 
 A Claude Code and Cursor plugin marketplace for Hoodie Analytics, released with semantic-release. It is public: keep internal hostnames, credentials, customer names and private repository links out of it.
 
-| Path | What it is |
-|------|------------|
-| `.claude-plugin/marketplace.json` | The marketplace and the list of plugins it offers |
-| `plugins/hoodie/` | The `hoodie-analytics` plugin: `.claude-plugin/plugin.json`, `.mcp.json` (the Hoodie MCP server) and `skills/` |
-| `scripts/bump-version.js` | Writes the release version into the manifests |
-| `.releaserc.json` | semantic-release config |
-| `.github/workflows/` | `ci.yml` (`validate`) and `release.yml` |
+| Path                              | What it is                                                                                                     |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `.claude-plugin/marketplace.json` | The marketplace and the list of plugins it offers                                                              |
+| `plugins/hoodie/`                 | The `hoodie-analytics` plugin: `.claude-plugin/plugin.json`, `.mcp.json` (the Hoodie MCP server) and `skills/` |
+| `scripts/bump-version.js`         | Writes the release version into the manifests                                                                  |
+| `.releaserc.json`                 | semantic-release config                                                                                        |
+| `.github/workflows/`              | `ci.yml` (`validate`) and `release.yml`                                                                        |
 
 ## Dev Setup
 
 There is nothing to build or run. Use Node 24 (as the release workflow does) and `npm ci` only to run semantic-release locally, which you rarely need to.
 
-| Task | Command |
-|------|---------|
+| Task                                          | Command                                                                                                       |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Validate JSON (what CI's `validate` job runs) | `jq empty .claude-plugin/marketplace.json plugins/hoodie/.claude-plugin/plugin.json plugins/hoodie/.mcp.json` |
-| Validate manifests and skills | `claude plugin validate .` |
-| Try an unreleased change | `/plugin marketplace add <path to this checkout>` in Claude Code |
+| Validate manifests and skills                 | `claude plugin validate .`                                                                                    |
+| Try an unreleased change                      | `/plugin marketplace add <path to this checkout>` in Claude Code                                              |
 
 ## Critical Constraints
 
@@ -173,6 +173,7 @@ In 'Plan' mode, if there are any questions or decisions that need to be made by 
 ## Context7
 
 ### When to Use Context7
+
 - When the user requests code examples, setup or configuration steps, or library/API documentation
 - When users request code examples for external libraries
 - When users need setup or configuration steps for libraries
@@ -180,6 +181,7 @@ In 'Plan' mode, if there are any questions or decisions that need to be made by 
 - When users need up-to-date information about packages
 
 ### Context7 Usage Guidelines
+
 - Always resolve library IDs before fetching documentation
 - Use specific topics when requesting documentation
 - Prefer official documentation sources when available
@@ -305,13 +307,13 @@ Use `gh pr create` to create pull requests. When generating PR descriptions, use
 
 #### PR description sections
 
-| Section | What goes in it |
-|---|---|
-| **Context** | The ticket key; what the PR introduces or fixes; known deviations from the ticket and why; what's deliberately out of scope |
-| **Reviewer guide** | How to review it, commit by commit (see below). The PR author may write or edit this. |
-| **Diagrams** | Optional. A Mermaid diagram (flowchart, sequence, state, class, entity relationship…) only where it explains the change faster than words. Don't assume one is needed. |
-| **Validation** | Numbered steps a reviewer can follow (see below) |
-| **Acceptance criteria** | Numbered. Taken from the Jira ticket when it defines them, otherwise derived from the change. |
+| Section                 | What goes in it                                                                                                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Context**             | The ticket key; what the PR introduces or fixes; known deviations from the ticket and why; what's deliberately out of scope                                            |
+| **Reviewer guide**      | How to review it, commit by commit (see below). The PR author may write or edit this.                                                                                  |
+| **Diagrams**            | Optional. A Mermaid diagram (flowchart, sequence, state, class, entity relationship…) only where it explains the change faster than words. Don't assume one is needed. |
+| **Validation**          | Numbered steps a reviewer can follow (see below)                                                                                                                       |
+| **Acceptance criteria** | Numbered. Taken from the Jira ticket when it defines them, otherwise derived from the change.                                                                          |
 
 #### PR Reviewer guide section
 

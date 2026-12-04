@@ -4,23 +4,23 @@
 
 A Claude Code and Cursor plugin marketplace for Hoodie Analytics, released with semantic-release. It is public: keep internal hostnames, credentials, customer names and private repository links out of it.
 
-| Path | What it is |
-|------|------------|
-| `.claude-plugin/marketplace.json` | The marketplace and the list of plugins it offers |
-| `plugins/hoodie/` | The `hoodie-analytics` plugin: `.claude-plugin/plugin.json`, `.mcp.json` (the Hoodie MCP server) and `skills/` |
-| `scripts/bump-version.js` | Writes the release version into the manifests |
-| `.releaserc.json` | semantic-release config |
-| `.github/workflows/` | `ci.yml` (`validate`) and `release.yml` |
+| Path                              | What it is                                                                                                     |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `.claude-plugin/marketplace.json` | The marketplace and the list of plugins it offers                                                              |
+| `plugins/hoodie/`                 | The `hoodie-analytics` plugin: `.claude-plugin/plugin.json`, `.mcp.json` (the Hoodie MCP server) and `skills/` |
+| `scripts/bump-version.js`         | Writes the release version into the manifests                                                                  |
+| `.releaserc.json`                 | semantic-release config                                                                                        |
+| `.github/workflows/`              | `ci.yml` (`validate`) and `release.yml`                                                                        |
 
 ## Dev Setup
 
 There is nothing to build or run. Use Node 24 (as the release workflow does) and `npm ci` only to run semantic-release locally, which you rarely need to.
 
-| Task | Command |
-|------|---------|
+| Task                                          | Command                                                                                                       |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Validate JSON (what CI's `validate` job runs) | `jq empty .claude-plugin/marketplace.json plugins/hoodie/.claude-plugin/plugin.json plugins/hoodie/.mcp.json` |
-| Validate manifests and skills | `claude plugin validate .` |
-| Try an unreleased change | `/plugin marketplace add <path to this checkout>` in Claude Code |
+| Validate manifests and skills                 | `claude plugin validate .`                                                                                    |
+| Try an unreleased change                      | `/plugin marketplace add <path to this checkout>` in Claude Code                                              |
 
 ## Critical Constraints
 
