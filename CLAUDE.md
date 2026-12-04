@@ -10,14 +10,15 @@ A Claude Code and Cursor plugin marketplace for Hoodie Analytics, released with 
 | `plugins/hoodie/`                 | The `hoodie-analytics` plugin: `.claude-plugin/plugin.json`, `.mcp.json` (the Hoodie MCP server) and `skills/` |
 | `scripts/bump-version.js`         | Writes the release version into the manifests                                                                  |
 | `.releaserc.json`                 | semantic-release config                                                                                        |
-| `.github/workflows/`              | `ci.yml` (`validate`) and `release.yml`                                                                        |
+| `.github/workflows/`              | `ci.yml` (`validate`), `release.yml`, `check-pr-title.yml`, `add-to-project.yml`                               |
 
 ## Dev Setup
 
-There is nothing to build or run. Use Node 24 (as the release workflow does) and `npm ci` only to run semantic-release locally, which you rarely need to.
+There is nothing to build or run. Use Node 24 (as the release workflow does) and run `npm ci` once: its `prepare` script installs the commit hooks. It also lets you run semantic-release locally, which you rarely need to.
 
 | Task                                          | Command                                                                                                       |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Lint (Prettier)                               | `npm run lint`                                                                                                |
 | Validate JSON (what CI's `validate` job runs) | `jq empty .claude-plugin/marketplace.json plugins/hoodie/.claude-plugin/plugin.json plugins/hoodie/.mcp.json` |
 | Validate manifests and skills                 | `claude plugin validate .`                                                                                    |
 | Try an unreleased change                      | `/plugin marketplace add <path to this checkout>` in Claude Code                                              |

@@ -10,14 +10,15 @@ A Claude Code and Cursor plugin marketplace for Hoodie Analytics, released with 
 | `plugins/hoodie/`                 | The `hoodie-analytics` plugin: `.claude-plugin/plugin.json`, `.mcp.json` (the Hoodie MCP server) and `skills/` |
 | `scripts/bump-version.js`         | Writes the release version into the manifests                                                                  |
 | `.releaserc.json`                 | semantic-release config                                                                                        |
-| `.github/workflows/`              | `ci.yml` (`validate`) and `release.yml`                                                                        |
+| `.github/workflows/`              | `ci.yml` (`validate`), `release.yml`, `check-pr-title.yml`, `add-to-project.yml`                               |
 
 ## Dev Setup
 
-There is nothing to build or run. Use Node 24 (as the release workflow does) and `npm ci` only to run semantic-release locally, which you rarely need to.
+There is nothing to build or run. Use Node 24 (as the release workflow does) and run `npm ci` once: its `prepare` script installs the commit hooks. It also lets you run semantic-release locally, which you rarely need to.
 
 | Task                                          | Command                                                                                                       |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Lint (Prettier)                               | `npm run lint`                                                                                                |
 | Validate JSON (what CI's `validate` job runs) | `jq empty .claude-plugin/marketplace.json plugins/hoodie/.claude-plugin/plugin.json plugins/hoodie/.mcp.json` |
 | Validate manifests and skills                 | `claude plugin validate .`                                                                                    |
 | Try an unreleased change                      | `/plugin marketplace add <path to this checkout>` in Claude Code                                              |
@@ -209,13 +210,13 @@ Merging `main` creates merge commits and muddies PR history. After a rebase, upd
 
 ### Git Commit Conventions
 
-Never use `--no-verify` or `-n` when committing, even though this repo has no commit hooks today.
+Never use `--no-verify` or `-n` when committing. The pre-commit hook runs Prettier on staged files and checks the branch name, and the commit-msg hook runs commitlint.
 
 Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification strictly. semantic-release reads the commit messages on `main` to pick the next version, so the type is not cosmetic: see "Release impact" below.
 
 ### Checks before committing
 
-There is no lint, typecheck or unit test suite. If the change touches `plugins/`, `.claude-plugin/` or `scripts/`, run `jq empty` on `.claude-plugin/marketplace.json` and on each `plugins/*/.claude-plugin/plugin.json` and `plugins/*/.mcp.json` that exists (what CI's `validate` job runs), then run `claude plugin validate .` if the Claude CLI is installed. Fix failures your change caused, and report any that were already failing.
+Run `npm run lint` (Prettier) before committing. There is no typecheck or unit test suite. If the change touches `plugins/`, `.claude-plugin/` or `scripts/`, run `jq empty` on `.claude-plugin/marketplace.json` and on each `plugins/*/.claude-plugin/plugin.json` and `plugins/*/.mcp.json` that exists (what CI's `validate` job runs), then run `claude plugin validate .` if the Claude CLI is installed. Fix failures your change caused, and report any that were already failing.
 
 ### Default branch
 

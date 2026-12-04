@@ -20,13 +20,13 @@ Merging `main` creates merge commits and muddies PR history. After a rebase, upd
 
 ## Git Commit Conventions
 
-Never use `--no-verify` or `-n` when committing, even though this repo has no commit hooks today.
+Never use `--no-verify` or `-n` when committing. The pre-commit hook runs Prettier on staged files and checks the branch name, and the commit-msg hook runs commitlint.
 
 Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification strictly. semantic-release reads the commit messages on `main` to pick the next version, so the type is not cosmetic: see "Release impact" below.
 
 ## Checks before committing
 
-There is no lint, typecheck or unit test suite. If the change touches `plugins/`, `.claude-plugin/` or `scripts/`, run `jq empty` on `.claude-plugin/marketplace.json` and on each `plugins/*/.claude-plugin/plugin.json` and `plugins/*/.mcp.json` that exists (what CI's `validate` job runs), then run `claude plugin validate .` if the Claude CLI is installed. Fix failures your change caused, and report any that were already failing.
+Run `npm run lint` (Prettier) before committing. There is no typecheck or unit test suite. If the change touches `plugins/`, `.claude-plugin/` or `scripts/`, run `jq empty` on `.claude-plugin/marketplace.json` and on each `plugins/*/.claude-plugin/plugin.json` and `plugins/*/.mcp.json` that exists (what CI's `validate` job runs), then run `claude plugin validate .` if the Claude CLI is installed. Fix failures your change caused, and report any that were already failing.
 
 ## Default branch
 
