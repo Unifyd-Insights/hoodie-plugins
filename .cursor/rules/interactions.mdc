@@ -1,0 +1,16 @@
+---
+description: Rules for the Cursor Agent to respect in chats and when making changes
+globs:
+alwaysApply: true
+---
+
+Full standards: `.ai/rules/shared/interactions.md`
+
+Key rules:
+
+- Verify information before presenting; no speculation without evidence
+- No apologies, no unnecessary confirmations, no whitespace suggestions
+- Don't invent changes beyond what's explicitly requested
+- Preserve existing code; don't remove unrelated functionality
+- Provide links to real files, not placeholder paths
+- Keep the conversation out of code comments, commit messages and PR descriptions

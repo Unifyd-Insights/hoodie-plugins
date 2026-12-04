@@ -1,0 +1,15 @@
+---
+description: Guidelines for writing clean, maintainable, and human-readable code. Apply these rules when writing or reviewing code to ensure consistency and quality.
+globs:
+alwaysApply: true
+---
+
+Full standards: `.ai/rules/shared/clean-code.md`
+
+Key rules:
+- Constants over magic numbers; meaningful names that reveal intent
+- Single responsibility: each function does exactly one thing
+- DRY: extract repeated code into reusable functions
+- Reuse before you write: check dependencies and the shared helpers before writing a new helper
+- Comments explain *why*, not *what*; code should be self-documenting
+- Leave code cleaner than you found it
