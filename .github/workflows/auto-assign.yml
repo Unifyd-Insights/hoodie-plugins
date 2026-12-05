@@ -1,7 +1,10 @@
-name: Add PR to Project
+# This repo is public, so GitHub blocks `pull_request_target` here and the organization's project token
+# is not shared with it. The "Auto-add to project" workflow in the GitHub project's own settings adds PRs
+# to the project instead. This workflow only assigns the PR author, with the built-in token.
+name: Auto-assign PR author
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - reopened
@@ -12,18 +15,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  add-to-project:
-    name: Add PR to project
+  auto-assign:
+    name: Auto-assign PR author
     runs-on: blacksmith-2vcpu-ubuntu-2404
     timeout-minutes: 5
     permissions:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/add-to-project@v1.0.2
-        with:
-          project-url: https://github.com/orgs/Unifyd-Insights/projects/1
-          github-token: ${{ secrets.GH_TOKEN_PROJECT }}
-
       # This will use the config in .github/auto_assign.yml:
       - uses: kentaro-m/auto-assign-action@v2.0.0

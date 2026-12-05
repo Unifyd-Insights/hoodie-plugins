@@ -10,7 +10,7 @@ A Claude Code and Cursor plugin marketplace for Hoodie Analytics, released with 
 | `plugins/hoodie/`                 | The `hoodie-analytics` plugin: `.claude-plugin/plugin.json`, `.mcp.json` (the Hoodie MCP server) and `skills/` |
 | `scripts/bump-version.js`         | Writes the release version into the manifests                                                                  |
 | `.releaserc.json`                 | semantic-release config                                                                                        |
-| `.github/workflows/`              | `ci.yml` (`validate`), `release.yml`, `check-pr-title.yml`, `add-to-project.yml`                               |
+| `.github/workflows/`              | `ci.yml` (`validate`), `release.yml`, `check-pr-title.yml`, `auto-assign.yml`                                   |
 
 ## Dev Setup
 
