@@ -34,14 +34,22 @@ for (const { file, manifestDir } of MARKETPLACES) {
   if (!fs.existsSync(marketplacePath)) continue
 
   const marketplace = readJson(marketplacePath)
-  if (marketplace.metadata) {
-    marketplace.metadata.version = version
-  } else {
-    marketplace.version = version
+  // Write every version field the file has. With neither, add one where this format keeps it.
+  const hasTopVersion = 'version' in marketplace
+  const hasMetadataVersion = marketplace.metadata && 'version' in marketplace.metadata
+  if (hasTopVersion) marketplace.version = version
+  if (hasMetadataVersion) marketplace.metadata.version = version
+  if (!hasTopVersion && !hasMetadataVersion) {
+    if (marketplace.metadata) marketplace.metadata.version = version
+    else marketplace.version = version
   }
 
   for (const plugin of marketplace.plugins || []) {
     plugin.version = version
+
+    // A source can also be an object (a GitHub repo or URL). Its manifest lives outside this
+    // repo, so only the marketplace entry is bumped.
+    if (typeof plugin.source !== 'string') continue
 
     const manifestPath = path.join(pluginDir(marketplace, plugin), manifestDir, 'plugin.json')
     if (!fs.existsSync(manifestPath)) {
