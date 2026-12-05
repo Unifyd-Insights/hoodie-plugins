@@ -10,7 +10,7 @@ A Claude Code and Cursor plugin marketplace for Hoodie Analytics, released with 
 | `plugins/hoodie/`                 | The `hoodie-analytics` plugin: `.claude-plugin/plugin.json`, `.mcp.json` (the Hoodie MCP server) and `skills/` |
 | `scripts/bump-version.js`         | Writes the release version into the manifests                                                                  |
 | `.releaserc.json`                 | semantic-release config                                                                                        |
-| `.github/workflows/`              | `ci.yml` (`validate`), `release.yml`, `check-pr-title.yml`, `add-to-project.yml`                               |
+| `.github/workflows/`              | `ci.yml` (`validate`), `release.yml`, `check-pr-title.yml`, `auto-assign.yml`                                  |
 
 ## Dev Setup
 
@@ -37,7 +37,7 @@ There is nothing to build or run. Use Node 24 (as the release workflow does) and
 
 The commit, PR and document skills are not kept in this repo. Hoodie developers: install the internal `hoodie-dev` plugin, which provides the commit and PR skills. Its skills are `/hoodie-dev:commit`, `/hoodie-dev:commit-atomic`, `/hoodie-dev:recommit-atomic`, `/hoodie-dev:pr` and `/hoodie-dev:pr-description`, and they read this repo's conventions from `.ai/rules/project/git.md` and `.github/pull_request_template.md`.
 
-Developer docs: this repo has no docs folder. The README is its only documentation.
+Developer docs: [docs/releasing-and-local-testing.md](docs/releasing-and-local-testing.md) covers how a release works, how to add a plugin or skill, and how to test one locally. The README covers installing and what each plugin offers.
 
 ## Rules
 
