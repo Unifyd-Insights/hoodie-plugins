@@ -7,24 +7,53 @@ if (!version) {
   process.exit(1)
 }
 
-function bump(filePath, apply) {
-  const fullPath = path.join(__dirname, '..', filePath)
-  const json = JSON.parse(fs.readFileSync(fullPath, 'utf8'))
-  apply(json)
-  fs.writeFileSync(fullPath, JSON.stringify(json, null, 2) + '\n')
+const ROOT = path.join(__dirname, '..')
+
+// Each tool has its own marketplace file and its own manifest folder in every plugin.
+const MARKETPLACES = [
+  { file: '.claude-plugin/marketplace.json', manifestDir: '.claude-plugin' },
+  { file: '.cursor-plugin/marketplace.json', manifestDir: '.cursor-plugin' }
+]
+
+function readJson(filePath) {
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'))
 }
 
-bump('plugins/hoodie/.claude-plugin/plugin.json', (json) => {
-  json.version = version
-})
+function writeJson(filePath, json) {
+  fs.writeFileSync(filePath, JSON.stringify(json, null, 2) + '\n')
+}
 
-bump('.claude-plugin/marketplace.json', (json) => {
-  json.version = version
-  for (const plugin of json.plugins || []) {
-    if (plugin.name === 'hoodie-analytics') {
-      plugin.version = version
-    }
+// The Claude marketplace lists sources as "./plugins/<name>"; Cursor's lists "<name>" under metadata.pluginRoot.
+function pluginDir(marketplace, plugin) {
+  const pluginRoot = marketplace.metadata?.pluginRoot ?? ''
+  return path.join(ROOT, pluginRoot, plugin.source)
+}
+
+for (const { file, manifestDir } of MARKETPLACES) {
+  const marketplacePath = path.join(ROOT, file)
+  if (!fs.existsSync(marketplacePath)) continue
+
+  const marketplace = readJson(marketplacePath)
+  if (marketplace.metadata) {
+    marketplace.metadata.version = version
+  } else {
+    marketplace.version = version
   }
-})
 
-console.log(`Bumped version to ${version}`)
+  for (const plugin of marketplace.plugins || []) {
+    plugin.version = version
+
+    const manifestPath = path.join(pluginDir(marketplace, plugin), manifestDir, 'plugin.json')
+    if (!fs.existsSync(manifestPath)) {
+      console.error(`Missing ${path.relative(ROOT, manifestPath)} for plugin "${plugin.name}"`)
+      process.exit(1)
+    }
+    const manifest = readJson(manifestPath)
+    manifest.version = version
+    writeJson(manifestPath, manifest)
+  }
+
+  writeJson(marketplacePath, marketplace)
+}
+
+console.log(`Bumped every plugin to ${version}`)
