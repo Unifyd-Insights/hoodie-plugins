@@ -69,10 +69,13 @@ Run `npm ci` once. Then, from the repo root:
    ```
 
 2. Try the unreleased change in Claude Code, in either of these ways:
-   - Load one plugin for a single session, without installing it: `claude --plugin-dir ./plugins/<name>`
-   - Add your checkout as a marketplace and install from it. Inside Claude Code, run
-     `/plugin marketplace add <path to this checkout>`, then `/plugin install <plugin>@hoodie-plugins`.
-     Remove it with `/plugin marketplace remove hoodie-plugins` when you're done, so it doesn't shadow the released one.
+   - Load one plugin for a single session, without installing it: `claude --plugin-dir ./plugins/<name>`. This is the
+     easier option, because it doesn't touch your installed marketplaces.
+   - Add your checkout as a marketplace and install from it. Your checkout and the released marketplace have the same
+     name, `hoodie-plugins`, so if the released one is registered, remove it first with
+     `/plugin marketplace remove hoodie-plugins`. Then run `/plugin marketplace add <path to this checkout>` and
+     `/plugin install <plugin>@hoodie-plugins`. When you're done, remove the local marketplace the same way and add the
+     released one back with `/plugin marketplace add Unifyd-Insights/hoodie-plugins`.
 
 3. Run the skill in a Claude Code session, for example `/hoodie-analytics:shelf-check`, and check that it behaves as its
    `SKILL.md` describes.
