@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Top brands by % ACV</title>
+    <style>
+      :root {
+        --ink: #1d1d1f;
+        --muted: #6b6b70;
+        --line: #e4e4e8;
+        --bar: #5b4bdb;
+        --up: #1e7b34;
+        --down: #b3261e;
+        --bg: #ffffff;
+      }
+      body {
+        margin: 0;
+        padding: 24px 24px 64px;
+        font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 22px;
+      }
+      .subtitle {
+        margin: 0 0 20px;
+        color: var(--muted);
+      }
+      .kpis {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .kpi {
+        flex: 1 1 160px;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .kpi .label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .kpi .value {
+        font-size: 22px;
+        font-weight: 600;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 8px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 12px;
+      }
+      td.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .bar-cell {
+        width: 40%;
+      }
+      .bar {
+        height: 10px;
+        border-radius: 5px;
+        background: var(--bar);
+      }
+      .up {
+        color: var(--up);
+      }
+      .down {
+        color: var(--down);
+      }
+      .note {
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+    </style>
+    <script type="application/json" id="hoodie-report-manifest">
+      {
+        "version": 2,
+        "title": "Top brands by % ACV",
+        "filterBindings": [
+          "brands",
+          "brandIds",
+          "banners",
+          "categories",
+          "segments",
+          "subsegments",
+          "countryCodes",
+          "states",
+          "cities",
+          "dispensaryIds",
+          "dispensaries",
+          "unit",
+          "quantity",
+          "cmIds",
+          "menuIds",
+          "productPresentations",
+          "infusedPreRoll",
+          "concentrateTypes",
+          "flavors",
+          "flowerTypes",
+          "flowerPackagings",
+          "packSizes",
+          "cannabisTypes",
+          "deliveryOptions",
+          "storeTypes",
+          "strains",
+          "delivery",
+          "affluency",
+          "urbanicity",
+          "ageSkew",
+          "hoodieSegments",
+          "countyNames",
+          "countyCodes",
+          "parentBrands",
+          "brandCompanies",
+          "dispensaryCompanies",
+          "cannabinoids"
+        ],
+        "unboundFilters": {
+          "invalidateKeys": [
+            "medical",
+            "recreational",
+            "actualPrice",
+            "accessoriesTypes"
+          ],
+          "message": "Market Intelligence ACV data has no medical or recreational split, no prices and no accessory types, so these filters cannot apply to this report."
+        }
+      }
+    </script>
+    <script type="application/json" id="hoodie-report-data">
+      {
+        "asOf": "2026-10-01T09:00:00.000Z",
+        "filters": {
+          "states": [
+            "Ohio"
+          ],
+          "categories": [
+            "Flower"
+          ]
+        },
+        "periods": {
+          "{{latestMonth}}": "2026-09",
+          "{{latestMonth-1}}": "2026-08"
+        },
+        "calls": [
+          {
+            "tool": "marketIntelligence.acvPivot",
+            "args": {
+              "rowGroups": [
+                {
+                  "kind": "attribute",
+                  "field": "brand"
+                }
+              ],
+              "metrics": [
+                "acvPercent",
+                "acvPercentChange",
+                "dollars"
+              ],
+              "compare": {
+                "baseline": "{{latestMonth-1}}",
+                "target": "{{latestMonth}}"
+              },
+              "sort": [
+                {
+                  "id": "metric:acvPercent",
+                  "direction": "desc"
+                }
+              ],
+              "pageSize": 10
+            },
+            "result": {
+              "meta": {
+                "rowsCount": 3,
+                "totalRows": 3,
+                "warnings": [
+                  "Sample data: refresh in the app for real figures."
+                ]
+              },
+              "payload": {
+                "columns": [
+                  {
+                    "id": "group:brand",
+                    "label": "Brand",
+                    "kind": "group"
+                  },
+                  {
+                    "id": "metric:acvPercent",
+                    "label": "% ACV",
+                    "kind": "metric"
+                  },
+                  {
+                    "id": "metric:acvPercentChange",
+                    "label": "% ACV change",
+                    "kind": "metric"
+                  },
+                  {
+                    "id": "metric:dollars",
+                    "label": "Dollars",
+                    "kind": "metric"
+                  }
+                ],
+                "rows": [
+                  [
+                    "Sample Brand A",
+                    0.62,
+                    0.03,
+                    1250000
+                  ],
+                  [
+                    "Sample Brand B",
+                    0.48,
+                    -0.02,
+                    830000
+                  ],
+                  [
+                    "Sample Brand C",
+                    0.31,
+                    0.05,
+                    410000
+                  ]
+                ],
+                "cursor": null
+              }
+            }
+          },
+          {
+            "tool": "marketIntelligence.acvPivot",
+            "args": {
+              "rowGroups": [
+                {
+                  "kind": "attribute",
+                  "field": "brand"
+                }
+              ],
+              "metrics": [
+                "storeCount",
+                "dollarsChange"
+              ],
+              "compare": {
+                "baseline": "{{latestMonth-1}}",
+                "target": "{{latestMonth}}"
+              },
+              "pageSize": 5,
+              "filterset": {
+                "filterBy": {
+                  "brands": [
+                    "Sample Brand A",
+                    "Sample Brand B",
+                    "Sample Brand C"
+                  ]
+                }
+              }
+            },
+            "result": {
+              "meta": {
+                "rowsCount": 3,
+                "totalRows": 3
+              },
+              "payload": {
+                "columns": [
+                  {
+                    "id": "group:brand",
+                    "label": "Brand",
+                    "kind": "group"
+                  },
+                  {
+                    "id": "metric:storeCount",
+                    "label": "Stores",
+                    "kind": "metric"
+                  },
+                  {
+                    "id": "metric:dollarsChange",
+                    "label": "Dollars change",
+                    "kind": "metric"
+                  }
+                ],
+                "rows": [
+                  [
+                    "Sample Brand A",
+                    212,
+                    41000
+                  ],
+                  [
+                    "Sample Brand B",
+                    167,
+                    -18000
+                  ],
+                  [
+                    "Sample Brand C",
+                    98,
+                    22500
+                  ]
+                ],
+                "cursor": null
+              }
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Top brands by % ACV</h1>
+    <p class="subtitle" id="subtitle"></p>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Brands ranked</div>
+        <div class="value" id="kpi-count">–</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Leader</div>
+        <div class="value" id="kpi-leader">–</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Widest store reach (top 5)</div>
+        <div class="value" id="kpi-reach">–</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Brand</th>
+          <th class="bar-cell">% ACV</th>
+          <th class="num">% ACV</th>
+          <th class="num">Change</th>
+          <th class="num">Dollars</th>
+          <th class="num">Stores</th>
+          <th class="num">Dollars change</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note" id="warnings"></p>
+
+    <script>
+      var MONTHS = { baseline: '{{latestMonth-1}}', target: '{{latestMonth}}' }
+      var TOP_BRANDS = 5
+
+      function columnIndex(columns, prefix) {
+        for (var i = 0; i < columns.length; i++) {
+          if (columns[i].id === prefix || columns[i].id.indexOf(prefix + '@') === 0) {
+            return i
+          }
+        }
+        return -1
+      }
+
+      // Two calls, the second built from the first: rank the brands, then measure store reach for the
+      // leaders only. The viewer's filters are added by Hoodie to every call; this report never sets them.
+      async function load(hoodie, context) {
+        var leaders = await hoodie.call('marketIntelligence.acvPivot', {
+          rowGroups: [{ kind: 'attribute', field: 'brand' }],
+          metrics: ['acvPercent', 'acvPercentChange', 'dollars'],
+          compare: MONTHS,
+          sort: [{ id: 'metric:acvPercent', direction: 'desc' }],
+          pageSize: 10
+        })
+        var brandAt = columnIndex(leaders.payload.columns, 'group:brand')
+        var topBrands = leaders.payload.rows.slice(0, TOP_BRANDS).map(function (row) {
+          return row[brandAt]
+        })
+        if (!topBrands.length) {
+          return { leaders: leaders, reach: null }
+        }
+        var reach = await hoodie.call('marketIntelligence.acvPivot', {
+          rowGroups: [{ kind: 'attribute', field: 'brand' }],
+          metrics: ['storeCount', 'dollarsChange'],
+          compare: MONTHS,
+          pageSize: TOP_BRANDS,
+          filterset: { filterBy: { brands: topBrands } }
+        })
+        return { leaders: leaders, reach: reach }
+      }
+
+      function percent(value) {
+        return value === null || value === undefined ? '–' : (value * 100).toFixed(1) + '%'
+      }
+
+      function points(value) {
+        if (value === null || value === undefined) {
+          return '–'
+        }
+        var pts = value * 100
+        return (pts > 0 ? '+' : '') + pts.toFixed(1) + ' pts'
+      }
+
+      function dollars(value) {
+        return value === null || value === undefined ? '–' : '$' + Math.round(value).toLocaleString('en-US')
+      }
+
+      function signedDollars(value) {
+        return value === null || value === undefined
+          ? '–'
+          : (value > 0 ? '+' : value < 0 ? '-' : '') + dollars(Math.abs(value))
+      }
+
+      function text(id, value) {
+        document.getElementById(id).textContent = value
+      }
+
+      function monthLabel(context) {
+        var target = context.periods['{{latestMonth}}']
+        var baseline = context.periods['{{latestMonth-1}}']
+        return target && baseline ? target + ' compared with ' + baseline : 'latest month compared with the one before'
+      }
+
+      // Every figure on the page comes from the model load returned, so a refresh redraws all of it.
+      function render(model, context) {
+        var columns = model.leaders.payload.columns
+        var rows = model.leaders.payload.rows
+        var brandAt = columnIndex(columns, 'group:brand')
+        var acvAt = columnIndex(columns, 'metric:acvPercent')
+        var changeAt = columnIndex(columns, 'metric:acvPercentChange')
+        var dollarsAt = columnIndex(columns, 'metric:dollars')
+
+        var reachByBrand = {}
+        if (model.reach) {
+          var reachColumns = model.reach.payload.columns
+          var reachBrandAt = columnIndex(reachColumns, 'group:brand')
+          var storesAt = columnIndex(reachColumns, 'metric:storeCount')
+          var dollarsChangeAt = columnIndex(reachColumns, 'metric:dollarsChange')
+          model.reach.payload.rows.forEach(function (row) {
+            reachByBrand[row[reachBrandAt]] = { stores: row[storesAt], dollarsChange: row[dollarsChangeAt] }
+          })
+        }
+
+        var filters = context.filters
+        var place = []
+        if (filters.categories && filters.categories.length) {
+          place.push(filters.categories.join(', '))
+        }
+        if (filters.states && filters.states.length) {
+          place.push('in ' + filters.states.join(', '))
+        }
+        text('subtitle', (place.length ? place.join(' ') + ' · ' : '') + monthLabel(context))
+
+        var max = 0
+        rows.forEach(function (row) {
+          max = Math.max(max, row[acvAt] || 0)
+        })
+        var widest = null
+        Object.keys(reachByBrand).forEach(function (brand) {
+          if (widest === null || reachByBrand[brand].stores > reachByBrand[widest].stores) {
+            widest = brand
+          }
+        })
+
+        text('kpi-count', String(rows.length))
+        text('kpi-leader', rows.length ? rows[0][brandAt] + ' (' + percent(rows[0][acvAt]) + ')' : '–')
+        text('kpi-reach', widest ? widest + ' (' + reachByBrand[widest].stores + ' stores)' : '–')
+
+        var body = document.getElementById('rows')
+        body.innerHTML = ''
+        rows.forEach(function (row) {
+          var tr = document.createElement('tr')
+          var change = row[changeAt]
+          var reach = reachByBrand[row[brandAt]]
+
+          var name = document.createElement('td')
+          name.textContent = row[brandAt]
+          tr.appendChild(name)
+
+          var barCell = document.createElement('td')
+          barCell.className = 'bar-cell'
+          var bar = document.createElement('div')
+          bar.className = 'bar'
+          bar.style.width = max ? ((row[acvAt] || 0) / max) * 100 + '%' : '0'
+          barCell.appendChild(bar)
+          tr.appendChild(barCell)
+
+          ;[
+            [percent(row[acvAt]), ''],
+            [points(change), change > 0 ? 'up' : change < 0 ? 'down' : ''],
+            [dollars(row[dollarsAt]), ''],
+            [reach ? String(reach.stores) : '–', ''],
+            [reach ? signedDollars(reach.dollarsChange) : '–', reach && reach.dollarsChange > 0 ? 'up' : reach && reach.dollarsChange < 0 ? 'down' : '']
+          ].forEach(function (cell) {
+            var td = document.createElement('td')
+            td.className = 'num ' + cell[1]
+            td.textContent = cell[0]
+            tr.appendChild(td)
+          })
+          body.appendChild(tr)
+        })
+
+        text('warnings', (model.leaders.meta.warnings || []).join(' '))
+      }
+    </script>
+  </body>
+</html>
