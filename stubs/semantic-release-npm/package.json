@@ -1,0 +1,6 @@
+{
+  "name": "@semantic-release/npm",
+  "version": "13.99.0",
+  "private": true,
+  "description": "Empty stand-in for the npm plugin that semantic-release depends on. .releaserc.json doesn't load that plugin, and the real one brings in the whole npm CLI with bundled dependencies that can't be patched from here. Delete this stub, and its entries in the root package.json, if .releaserc.json ever needs the npm plugin."
+}
